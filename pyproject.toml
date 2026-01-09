@@ -1,0 +1,57 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "lpcmci"
+version = "0.1.0"
+description = "High-performance LPCMCI causal discovery algorithm with GPU acceleration"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "LPCMCI Rust Implementation"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = ["causal-discovery", "time-series", "pcmci", "causality", "gpu"]
+dependencies = [
+    "numpy>=1.20",
+]
+
+[project.optional-dependencies]
+polars = ["polars>=0.20"]
+pandas = ["pandas>=1.3"]
+dev = [
+    "pytest>=7.0",
+    "pytest-benchmark",
+    "tigramite",  # For comparison
+]
+
+[project.urls]
+Repository = "https://github.com/your-repo/lpcmci-rust"
+Documentation = "https://docs.rs/lpcmci"
+
+[tool.maturin]
+features = ["python"]
+python-source = "python"
+module-name = "lpcmci._lpcmci"
+
+# Build with OpenBLAS for linear algebra
+[tool.maturin.target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-feature=+avx2,+fma"]
+
+[tool.maturin.target.x86_64-apple-darwin]
+rustflags = ["-C", "target-feature=+avx2,+fma"]
